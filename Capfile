@@ -15,6 +15,8 @@ Dir.glob('lib/capistrano/tasks/*.rake').each { |r| import r }
 task :use_rbenv do
   require 'capistrano/rbenv'
   # require 'capistrano/rbenv_install'
+  # validate exits before deploy:updating, so install a missing Ruby first.
+  before 'rbenv:validate', 'ruby_update_check'
 end
 
 task local: :use_rbenv
