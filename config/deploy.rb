@@ -53,7 +53,13 @@ end
 
 task :ruby_update_check do
   on roles(:all) do
-    execute "cd #{fetch(:release_path)}/ && chmod a+x scripts/* && source scripts/check_ruby.sh"
+    # rbenv:validate exits when the version directory is missing, and it runs
+    # before the release exists. Send this script with the local .ruby-version
+    # so a missing Ruby is installed first. Keep the script free of comments:
+    # Capistrano joins the lines with ';', and a comment would skip the rest.
+    script = File.read(File.expand_path('../scripts/check_ruby.sh', __dir__))
+    script = script.sub(/\A#!.*\n/, '')
+    execute "export RBENV_ROOT=#{fetch(:rbenv_path)} RUBY_VERSION=#{fetch(:rbenv_ruby)}\n#{script}"
   end
 end
 

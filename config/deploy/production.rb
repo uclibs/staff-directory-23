@@ -18,6 +18,5 @@ ask(:value, 'Have you submitted and received an approved Change Management Reque
 raise 'No confirmation - deploy cancelled!' unless fetch(:value).match?(/\A(?i:yes|y)\z/)
 
 set :deploy_to, '/opt/webapps/staff-directory'
-after 'deploy:updating', 'ruby_update_check'
 after 'deploy:updating', 'init_qp'
 before 'deploy:cleanup', 'start_qp'

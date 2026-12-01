@@ -36,6 +36,8 @@ rbenv local 4.0.10
 gem install bundler
 ```
 
+A deploy installs this version on the server when it is missing from `~/.rbenv/versions`. If `~/.rbenv/plugins/ruby-build` is a git checkout, the deploy updates it first so the version definition exists.
+
 Configure Bundler to build mysql2 correctly:
 
 ```bash
