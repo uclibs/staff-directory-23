@@ -28,7 +28,9 @@
     "micromatch": "4.0.8",
     "braces": "3.0.3",
     "qs": "^6.17.0",
-    "uuid": "^14.0.1"
+    "uuid": "^14.0.1",
+    "proxy-addr": "~2.0.8",
+    "shell-quote": "^1.12.0"
   },
   "browserslist": [
     "defaults"
