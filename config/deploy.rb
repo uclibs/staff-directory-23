@@ -53,7 +53,14 @@ end
 
 task :ruby_update_check do
   on roles(:all) do
-    execute "cd #{fetch(:release_path)}/ && chmod a+x scripts/* && source scripts/check_ruby.sh"
+    # rbenv:validate exits when the version directory is missing, and it runs
+    # before the release exists. Send this script with the local .ruby-version
+    # so a missing Ruby is installed first. SSHKit joins every line with ';',
+    # so drop blanks and keep '#' comments out of the script: a blank line
+    # becomes ';;', and a comment would skip the rest of the command.
+    script = File.read(File.expand_path('../scripts/check_ruby.sh', __dir__))
+    script = script.sub(/\A#!.*\n/, '').lines.map(&:strip).reject(&:empty?).join('; ')
+    execute "export RBENV_ROOT=#{fetch(:rbenv_path)} RUBY_VERSION=#{fetch(:rbenv_ruby)}; #{script}"
   end
 end
 
